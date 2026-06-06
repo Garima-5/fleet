@@ -1,0 +1,394 @@
+{
+  "info": {
+    "name": "Fleet Tracking API - FuelPanda",
+    "description": "Complete API collection for Fleet Tracking Platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Vehicles",
+      "item": [
+        {
+          "name": "Create Vehicle",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/vehicles",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"licensePlate\": \"TN-01-AB-1234\",\n  \"vehicleType\": \"TANKER\",\n  \"capacityGallons\": 10000,\n  \"status\": \"AVAILABLE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Vehicles",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/vehicles"
+          }
+        },
+        {
+          "name": "Get Vehicle by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/vehicles/1"
+          }
+        },
+        {
+          "name": "Update Vehicle",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/vehicles/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"licensePlate\": \"TN-01-AB-1234\",\n  \"vehicleType\": \"TANKER\",\n  \"capacityGallons\": 12000,\n  \"status\": \"AVAILABLE\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Drivers",
+      "item": [
+        {
+          "name": "Create Driver",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/drivers",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Smith\",\n  \"phone\": \"9876543210\",\n  \"licenseNumber\": \"DL-2024-001\",\n  \"status\": \"ACTIVE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Drivers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/drivers"
+          }
+        },
+        {
+          "name": "Get Driver by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/drivers/1"
+          }
+        },
+        {
+          "name": "Update Driver",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/drivers/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Smith\",\n  \"phone\": \"9876543210\",\n  \"licenseNumber\": \"DL-2024-001\",\n  \"status\": \"ACTIVE\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Locations (Hubs & Terminals)",
+      "item": [
+        {
+          "name": "Create Hub",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/locations",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Central Hub Mumbai\",\n  \"type\": \"HUB\",\n  \"address\": \"123 Industrial Area, Mumbai\",\n  \"latitude\": 19.0760,\n  \"longitude\": 72.8777\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Terminal",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/locations",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Terminal A - Andheri\",\n  \"type\": \"TERMINAL\",\n  \"address\": \"456 Andheri East, Mumbai\",\n  \"latitude\": 19.1136,\n  \"longitude\": 72.8697\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Locations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/locations"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Create Product - Diesel",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/products",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Diesel\",\n  \"unit\": \"gallons\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Product - Petrol",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/products",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Petrol\",\n  \"unit\": \"gallons\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vehicle Allocation",
+      "item": [
+        {
+          "name": "Allocate Vehicle to Driver",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/allocations",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"driverId\": 1,\n  \"vehicleId\": 1,\n  \"date\": \"2026-06-06\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Active Allocations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/allocations"
+          }
+        },
+        {
+          "name": "Get Allocation by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/allocations/1"
+          }
+        },
+        {
+          "name": "Allocate Same Vehicle Again (Should Return 409)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/allocations",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"driverId\": 2,\n  \"vehicleId\": 1,\n  \"date\": \"2026-06-06\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shifts",
+      "item": [
+        {
+          "name": "Create Shift",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/shifts",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"driverId\": 1,\n  \"allocationId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Start Shift",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/shifts/1/start"
+          }
+        },
+        {
+          "name": "End Shift",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/shifts/1/end"
+          }
+        },
+        {
+          "name": "Get Shift by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/shifts/1"
+          }
+        },
+        {
+          "name": "Get Shifts by Driver (past, present, future)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/shifts/driver/1"
+          }
+        },
+        {
+          "name": "Start Already Active Shift (Should Return 409)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/shifts/1/start"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/orders",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shiftId\": 1,\n  \"destinationId\": 2,\n  \"deliveryDate\": \"2026-06-06\",\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantityAssigned\": 5000\n    },\n    {\n      \"productId\": 2,\n      \"quantityAssigned\": 1000\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Order by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orders/1"
+          }
+        },
+        {
+          "name": "Get Orders by Shift",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orders/shift/1"
+          }
+        },
+        {
+          "name": "Complete Order Item (COMPLETED)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/orders/items/1/complete",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"COMPLETED\",\n  \"quantityDelivered\": 5000\n}"
+            }
+          }
+        },
+        {
+          "name": "Complete Order Item (FAILED)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/orders/items/2/complete",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"FAILED\",\n  \"failureReason\": \"Road blocked, could not reach destination\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Complete Already Completed Item (Should Return 409)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/orders/items/1/complete",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"COMPLETED\",\n  \"quantityDelivered\": 5000\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fleet Status & GPS",
+      "item": [
+        {
+          "name": "Send GPS Update",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/fleet/location",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicleId\": 1,\n  \"shiftId\": 1,\n  \"latitude\": 19.0760,\n  \"longitude\": 72.8777\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Real-time Fleet Status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/fleet/status"
+          }
+        },
+        {
+          "name": "Get Location History for Shift",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/fleet/shift/1/history"
+          }
+        },
+        {
+          "name": "GPS Update Without Active Shift (Should Return 409)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/fleet/location",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicleId\": 1,\n  \"shiftId\": 99,\n  \"latitude\": 19.0760,\n  \"longitude\": 72.8777\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "item": [
+        {
+          "name": "Get All Inventory",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/inventory"
+          }
+        },
+        {
+          "name": "Get Inventory by Location",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/inventory/location/2"
+          }
+        }
+      ]
+    }
+  ]
+}
